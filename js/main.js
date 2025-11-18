@@ -21,6 +21,25 @@ $('#exampleModal').on('hidden.bs.modal', function () {
 });
 
   
+
+
+
+const mainNavbar = document.getElementById("navgate");
+
+// في البداية النافبار يكون تحت ال up-nav
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 100 ) {
+    // سكروول أكبر من ارتفاع up-nav → نخفيه والنافبار يطلع فوق
+    mainNavbar.classList.add("mainNavbar");
+  } else {
+    // رجوع لأعلى → نرجع up-nav والنافبار يرجع تحته
+    mainNavbar.classList.remove("mainNavbar");
+  }
+});
+
+
+
   
   $('.uper-nav').each(function () {
   $(this).owlCarousel({
@@ -250,6 +269,7 @@ $('#ingredients').owlCarousel({
 
 
 
+
 // quntety 
     let value = 1;
     const valueSpan = document.getElementById("value");
@@ -293,6 +313,21 @@ $('#ingredients').owlCarousel({
 //       progress.style.width = percent + "%";
 //     });
 
+
+
+
+// window.addEventListener("scroll", function () {
+//     const navbar = document.getElementById("mainNavbar");
+//     const upNav = document.getElementById("upNav");
+
+//     if (window.scrollY > 50) {
+//       navbar.classList.add("scrolled");
+//       upNav.classList.add("hidden"); // اخفي الـ upNav
+//     } else {
+//       navbar.classList.remove("scrolled");
+//       upNav.classList.remove("hidden"); // رجع الـ upNav
+//     }
+//   });
 
 
 

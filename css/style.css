@@ -101,6 +101,9 @@
   --color-currancy:#727070;
   --color-canc: #646464;
   --color-acc: #333333;
+  --color-crumb: #999;
+  --color-brod: #f2f2f2;
+  --color-send:#B3A080;
   --font-60: 60px;
   --font-48: 48px;
   --font-42: 42px;
@@ -182,7 +185,15 @@
 .bg-shad {
   background-color: var(--color-shad) !important;
 }
-
+.bg-acc{
+  background-color: var(--color-acc) !important;
+}
+.bg-brod{
+  background-color: var(--color-bord) !important;
+}
+.bg-send{
+  background-color: var(--color-send) !important;
+}
 .text-primary {
   color: var(--primary-color) !important;
 }
@@ -305,6 +316,9 @@
 .text-acc{
   color: var(--color-acc);
 }
+.text-crumb{
+  color: var(--color-crumb);
+}
 .border-text-black {
   border-color: var(--text-black) !important;
 }
@@ -380,7 +394,7 @@ color: var(--color-currancy);
 }
 .dropdown-menu.profile[data-bs-popper] {
     right: auto !important;
-    left: -270px !important;
+    left: -35px !important;
 }
 
 
@@ -391,6 +405,34 @@ body {
   box-sizing: border-box;
   overflow-x: hidden !important;
   font-family: var(--font-regular);
+}
+.nav-pills .shop-padge {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.nav-pills .shop-padge:hover {
+  background-color: var(--primary-color) !important; /* الأصفر */
+  color: #000 !important; /* يخلي النص واضح */
+}
+.breadcrumb_content ul li::before {
+    position: absolute;
+    content: "/";
+    right: 0;
+    top: 50%;
+    transform: translatey(-50%);
+}
+.modal-footer .bg-fully:hover {
+    background-color: yellow; /* أو أي لون أصفر تريده */
+    color: black; /* لتغيير لون النص إذا تحب */
+    transition: background-color 0.3s ease; /* تأثير سلس */
+}
+.prod{
+  background-color: var(--color-brod);
+}
+.shop-padge {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tab-content button{
+  float: right !important;
 }
 
 .pad-100 {
@@ -693,6 +735,11 @@ input:focus {
 /*========================
         navbar
   ========================*/
+.navbar-expand-lg .navbar-nav .nav-link{
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
 .uper-nav {
   width: 310px;
   margin-inline: auto;
@@ -738,6 +785,33 @@ nav .dropdown-menu[data-bs-popper] {
   width: 27px;
 }
 
+
+#mainNavbar {
+  transition: background-color 0.3s ease;
+}
+
+#mainNavbar.scrolled {
+  background-color: red !important; /* الخلفية الحمرا */
+}
+#upNav {
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+#upNav.hidden {
+  opacity: 0;
+  height: 0;
+  
+}
+.mainNavbar {
+  
+position: fixed;
+  top: 0px; 
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: top 0.3s ease;
+  
+}
 /*========================
         landing
   ========================*/
@@ -751,7 +825,25 @@ nav .dropdown-menu[data-bs-popper] {
   justify-content: center;
   align-items: center;
 }
+.our-product .img-prod{
+  
+  max-width: 200px;
+  width: 100%;
 
+}
+.filter li a:hover,
+.filter li a.active {
+    color: #fff !important;
+    background-color: #67645e !important;
+    text-decoration: none;
+}
+.filter li a.active label {
+    color: #fff !important;
+}
+
+/* .page-link:hover{
+  color: transparent !important;
+} */
 /*========================
         Gift
   ========================*/
@@ -895,7 +987,9 @@ nav .dropdown-menu[data-bs-popper] {
   max-width: 200px;
   top: 104px;
 }
-
+.guess textarea{
+  outline: none !important;
+}
 .w-430 {
   max-width: 430px;
   width: 100%;
@@ -907,8 +1001,8 @@ nav .dropdown-menu[data-bs-popper] {
 
 .image-arrow {
   position: absolute;
-  inset-inline-end: 36%;
-  margin-top: 10px;
+  inset-inline-end: 27%;
+  bottom: 25px;
 }
 
 .container-cont {
@@ -1007,6 +1101,36 @@ nav .dropdown-menu[data-bs-popper] {
 #takedew .owl-nav .owl-prev img {
   transform: rotate(180deg);
 }
+#takedew .img-wrapper {
+  position: relative;
+  display: inline-block;
+  border-radius: 20px; 
+  overflow: hidden;  
+}
+
+#takedew .img-wrapper img {
+  display: block;
+  max-width: 300px;
+  max-height: 270px;
+  width: 100%;
+  height: 100%;
+  height: auto;
+
+}
+
+#takedew .img-wrapper .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); 
+  opacity: 1; 
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
 
 /*========================
         who
@@ -1042,6 +1166,49 @@ nav .dropdown-menu[data-bs-popper] {
     width: 100%;
     height: 42px;
 }
+/*--------------*/
+
+.shop_toolbar.t_bottom {
+    justify-content: center;
+    margin-bottom: 0;
+    margin-top: 30px;
+}
+.shop_toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e5e5e5;
+    padding: 8px 10px;
+    margin: 0 0 40px;
+}
+.pagination ul li {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    background: #f1f1f1;
+    border-radius: 3px;
+    margin-left: 3px;
+}
+.pagination ul li.current {
+    background: var(--color-fully);
+    color: #ffffff;
+}
+.pagination ul li.next {
+    min-width: 40px;
+    width: auto;
+}
+.pagination ul li button {
+    background: transparent;
+    border: 0;
+    border-radius: 3px;
+    width: 100%;
+}
+.pagination ul li button:hover {
+    background: var(--primary-color);
+    color: #000;
+}
 /*========================
         footer
   ========================*/
@@ -1052,7 +1219,8 @@ nav .dropdown-menu[data-bs-popper] {
 }
 
 .footer .image-foot img {
-  max-width: 250px !important;
+  max-width: 100% !important;
+  width: 100%;
 }
 
 .w-440 {
@@ -1224,6 +1392,11 @@ nav .dropdown-menu[data-bs-popper] {
   .city-dd:focus{
     background-color: #ffffff !important;
   }
+  .notice{
+    position: absolute;
+    top: -10px; 
+    right: -5px;
+  }
  /*========================
        cart
   ========================*/
@@ -1373,8 +1546,13 @@ opacity: 1 !important;
 
   .landing {
     min-height: 500px;
+    height: 100%;
   }
-
+.landing #posterImage,
+.landing #video{
+  min-height: 500px;
+    object-fit: cover;
+}
   .image-land {
     object-fit: fill;
   }
@@ -1517,17 +1695,21 @@ opacity: 1 !important;
     inset-inline-end: 55%;
     margin-top: 10px;
   }
-
+   .navbar-expand-lg .navbar-nav .nav-link {
+    padding-right: 10px;
+    padding-left: 10px;
+}
   .progress-bar,
   .progress-bar-customer,
-  .progress-bar-takedew {
+  .progress-bar-takedew,
+  .progress-bar-reserch
+    {
     width: 90px;
     background: #51565c;
     transition: width 0.5s linear;
     height: 10px;
     border-radius: 25px;
   }
-
   .guess .not-tell {
     padding-bottom: 110px !important;
     padding-right: 20px !important;
@@ -1556,7 +1738,9 @@ opacity: 1 !important;
     display: none !important;
 
   }
-
+ .who .img-dew{
+  width: 250px;
+ }
   .guess-ticket {
     inset-inline-end: -15px;
   }
@@ -1579,4 +1763,39 @@ transform: translateX(50%) !important;
   .table{
     overflow-x: scroll;
   }
+  .dropdown-menu.profile[data-bs-popper] {
+    right: auto !important;
+    left: -242px !important;
+}
+}
+
+
+
+
+.carousel-control-next, .carousel-control-prev {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex
+;
+    align-items: center;
+    justify-content: center;
+    width: 15%;
+    padding: 0;
+    color: #000000 !important;
+    text-align: center;
+    background: 0 0;
+   
+    border: 0;
+    opacity: .5;
+    transition: opacity .15s 
+ease;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);  /* يخلي الأيقونة تبان بالأسود بدل الأبيض */
+  width: 2rem;
+  height: 2rem;
 }
